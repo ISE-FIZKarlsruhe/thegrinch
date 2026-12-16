@@ -1,0 +1,13 @@
+:80 {
+  root * /www/
+
+  @not_grinch {
+    not path /grinch.png
+  }
+  rewrite @not_grinch /index.html
+  
+  file_server
+  log {
+    output file /logs/access.log
+  }
+}

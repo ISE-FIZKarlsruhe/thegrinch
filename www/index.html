@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festive Closure Notice</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      background: #0b1a2e; /* deep festive night sky */
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      height: 100vh;
+      padding: 40px;
+    }
+
+    /* Left styled rectangle with the message */
+    .notice {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1a2a3a;
+      border: 3px solid #c0392b;
+      border-radius: 12px;
+      padding: 36px 44px;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+    .notice p {
+      font-size: 1.35rem;
+      line-height: 1.6;
+    }
+
+    /* Right-hand image */
+    .grinch {
+      max-width: 45vw;
+      max-height: 75vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Falling snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #e8f4ff;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="notice">
+      <p>We are closed for the festive season, out of precaution. See you in January!</p>
+    </div>
+    <img class="grinch" src="grinch.png" alt="The Grinch">
+  </div>
+
+  <script>
+    const SNOW = ['❄', '❅', '❆', '•'];
+    const snowCount = 90;
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function makeFlake() {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = SNOW[Math.floor(Math.random() * SNOW.length)];
+
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = random(10, 26) + 'px';
+      flake.style.opacity = random(0.4, 0.9);
+
+      document.body.appendChild(flake);
+
+      const duration = random(6, 14);            // seconds to fall
+      const drift = random(-60, 60);             // horizontal sway (px)
+
+      flake.animate(
+        [
+          { transform: 'translateY(-20px)' },
+          { transform: `translate(${drift}px, ${window.innerHeight + 40}px)` }
+        ],
+        { duration: duration * 1000, easing: 'linear', iterations: Infinity }
+      );
+    }
+
+    for (let i = 0; i < snowCount; i++) {
+      makeFlake();
+    }
+  </script>
+</body>
+</html>

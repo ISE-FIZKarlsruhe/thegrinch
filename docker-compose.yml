@@ -1,0 +1,9 @@
+services:
+  web:
+    image: caddy
+    ports:
+      - "42000:80"
+    volumes:
+      - "./Caddyfile:/etc/caddy/Caddyfile"
+      - "./www:/www/"
+      - "./logs:/logs/"
